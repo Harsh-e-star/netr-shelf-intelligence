@@ -1,0 +1,214 @@
+{
+  "observed_on": "2026-11-28",
+  "scope": "authorized normal Chrome UI. Fields and booleans only.",
+  "locations": [
+    {
+      "label": "Koramangala 5th Block, 560095",
+      "zip": "560095",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/maps/place/autocomplete/",
+          "status": 200,
+          "params": [
+            "place_name",
+            "user_latitude",
+            "user_longitude"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/maps/place/details/",
+          "status": 200,
+          "params": [
+            "place_id"
+          ],
+          "fields": {
+            "rootKeys": [
+              "result"
+            ],
+            "storeFields": [],
+            "postalFields": [],
+            "addressTextMatchesPostal": false,
+            "serviceabilityKeys": [],
+            "resultKeys": [
+              "address_components",
+              "formatted_address",
+              "geometry",
+              "place_id",
+              "types"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/customer/address/location",
+          "status": 200,
+          "params": [
+            "latitude",
+            "longitude"
+          ],
+          "fields": {
+            "rootKeys": [
+              "label",
+              "formattedAddress",
+              "shortAddress",
+              "meta"
+            ],
+            "storeFields": [],
+            "postalFields": [],
+            "addressTextMatchesPostal": false,
+            "serviceabilityKeys": [],
+            "resultKeys": []
+          }
+        }
+      ],
+      "candidate": true,
+      "confirmed": false,
+      "addressHeadingVisible": true,
+      "uiPostalMatch": false,
+      "uiLocalityMatch": true
+    },
+    {
+      "label": "Whitefield ITPL Main Road, 560066",
+      "zip": "560066",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/maps/place/autocomplete/",
+          "status": 200,
+          "params": [
+            "place_name",
+            "user_latitude",
+            "user_longitude"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/maps/place/details/",
+          "status": 200,
+          "params": [
+            "place_id"
+          ],
+          "fields": {
+            "rootKeys": [
+              "result"
+            ],
+            "storeFields": [],
+            "postalFields": [],
+            "addressTextMatchesPostal": false,
+            "serviceabilityKeys": [],
+            "resultKeys": [
+              "address_components",
+              "formatted_address",
+              "geometry",
+              "place_id",
+              "types"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/customer/address/location",
+          "status": 200,
+          "params": [
+            "latitude",
+            "longitude"
+          ],
+          "fields": {
+            "rootKeys": [
+              "label",
+              "formattedAddress",
+              "shortAddress",
+              "meta"
+            ],
+            "storeFields": [],
+            "postalFields": [],
+            "addressTextMatchesPostal": false,
+            "serviceabilityKeys": [],
+            "resultKeys": []
+          }
+        }
+      ],
+      "candidate": true,
+      "confirmed": false,
+      "addressHeadingVisible": true,
+      "uiPostalMatch": false,
+      "uiLocalityMatch": false
+    },
+    {
+      "label": "Yelahanka New Town, 560064",
+      "zip": "560064",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/maps/place/autocomplete/",
+          "status": 200,
+          "params": [
+            "place_name",
+            "user_latitude",
+            "user_longitude"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/maps/place/details/",
+          "status": 200,
+          "params": [
+            "place_id"
+          ],
+          "fields": {
+            "rootKeys": [
+              "result"
+            ],
+            "storeFields": [],
+            "postalFields": [],
+            "addressTextMatchesPostal": false,
+            "serviceabilityKeys": [],
+            "resultKeys": [
+              "address_components",
+              "formatted_address",
+              "geometry",
+              "place_id",
+              "types"
+            ]
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/customer/address/location",
+          "status": 200,
+          "params": [
+            "latitude",
+            "longitude"
+          ],
+          "fields": {
+            "rootKeys": [
+              "label",
+              "formattedAddress",
+              "shortAddress",
+              "meta"
+            ],
+            "storeFields": [],
+            "postalFields": [],
+            "addressTextMatchesPostal": false,
+            "serviceabilityKeys": [],
+            "resultKeys": []
+          }
+        }
+      ],
+      "candidate": true,
+      "confirmed": false,
+      "addressHeadingVisible": true,
+      "uiPostalMatch": false,
+      "uiLocalityMatch": true
+    }
+  ],
+  "earlier_koramangala_home_page_store_fields": [
+    "storeServiceableResponse.storeId",
+    "storeServiceableResponseV2[].storeId",
+    "pageLayout.header.widget.data.etaInfo.etaServiceableInfo[].storeId"
+  ],
+  "exact_postal_to_store_mappings_verified": 0,
+  "direct_http_combinations_verified": 0
+}

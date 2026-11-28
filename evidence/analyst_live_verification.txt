@@ -1,0 +1,9 @@
+1 gemini tables=1 charts=1 tools=get_top_movers 
+2 gemini tables=1 charts=1 tools=get_visibility 
+3 gemini tables=1 charts=1 tools=get_competitor_changes 
+4 gemini tables=1 charts=0 tools=get_stock_issues 
+5 gemini tables=0 charts=0 tools=get_morning_summary 
+6 gemini tables=1 charts=0 tools=get_available_dimensions,get_city_performance 
+7 gemini tables=1 charts=0 tools=get_morning_summary 
+All seven browser requests rendered; copy, tool traces, mobile overflow and axe passed.
+All five dashboard filters match the tool scope. Dashboard and tool visibility: 21.5 provider: gemini tables: 1 desktop axe: []

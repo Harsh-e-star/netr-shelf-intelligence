@@ -1,0 +1,63 @@
+{
+  "status": "blocked_pending_provider_authorization",
+  "observed_on": "2026-11-28",
+  "required_combinations": 30,
+  "verified_combinations": 0,
+  "csv_rows": 0,
+  "verified_location_endpoint": null,
+  "verified_search_endpoint": "https://bff-gateway.zepto.com/search-federator-service/api/v1/search",
+  "landing_observations": [
+    {
+      "url": "https://www.zeptonow.com",
+      "client": "direct HTTP",
+      "method": "GET",
+      "status": 202,
+      "headers": {
+        "server": "CloudFront",
+        "content-length": "0",
+        "x-amzn-waf-action": "challenge"
+      }
+    },
+    {
+      "url": "https://www.zeptonow.com",
+      "client": "Chrome navigation",
+      "method": "GET",
+      "status": 202,
+      "headers": {
+        "x-amzn-waf-action": "challenge"
+      }
+    }
+  ],
+  "verified_location_autocomplete_endpoint": "https://bff-gateway.zepto.com/api/v1/maps/place/autocomplete/",
+  "browser_search_observations": [
+    {
+      "keyword": "protein bar",
+      "browser_context_label": "Koramangala",
+      "product_cards": 30
+    },
+    {
+      "keyword": "peanut butter",
+      "browser_context_label": "Koramangala",
+      "product_cards": 30
+    }
+  ],
+  "direct_http_requests_this_pass": 0,
+  "browser_location_flow": {
+    "selected_candidate": "5th Block Koramangala",
+    "place_details": {
+      "method": "GET",
+      "path": "/api/v1/maps/place/details/",
+      "status": 200
+    },
+    "coordinate_lookup": {
+      "method": "GET",
+      "path": "/api/v1/user/customer/address/location",
+      "status": 200
+    },
+    "store_serviceability_verified": false
+  },
+  "required_assignment_locations": 3,
+  "browser_area_candidates_selected": 3,
+  "exact_postal_to_store_mappings_verified": 0,
+  "location_evidence_file": "location_verification.json"
+}

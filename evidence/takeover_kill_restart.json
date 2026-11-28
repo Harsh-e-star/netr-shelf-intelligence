@@ -1,0 +1,17 @@
+{
+  "mid_kill_state": {
+    "pages_complete": 32,
+    "tasks_complete": 9,
+    "tasks_running_abandoned": 8,
+    "search_results_rows": 236
+  },
+  "post_resume_state": {
+    "pages_complete": 78,
+    "tasks_complete": 25,
+    "tasks_running_abandoned": 8,
+    "search_results_rows": 566,
+    "duplicate_positions": 0
+  },
+  "resumed_more_pages": true,
+  "zero_duplicates": true
+}

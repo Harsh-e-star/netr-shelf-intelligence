@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+frontend/dist/
+part1_zepto/raw_responses/*.json
+
+*.tsbuildinfo
+/submission/

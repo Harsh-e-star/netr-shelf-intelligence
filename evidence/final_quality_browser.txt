@@ -1,0 +1,8 @@
+Desktop axe: []
+Drawer axe: []
+Five dashboard filters match executed tool scope and visibility: 21.5 provider: gemini
+Mobile axe: []
+Filters, keyboard drill-down, search, pagination, diagnostics, retries, Gemini, copy, focus return and mobile drawer passed.
+Retry preserved the original scope after dashboard filters changed.
+320px dashboard with open filters and analyst drawer fits the viewport.
+No page-level horizontal overflow at 1920, 1440, 1280, 768 and 390 px.
