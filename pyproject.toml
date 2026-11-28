@@ -18,3 +18,4 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 pythonpath = ["."]
+markers = ["frontend_build: requires the compiled frontend to test the production mount"]

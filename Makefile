@@ -1,4 +1,4 @@
-.PHONY: setup mock crawl backend frontend test eval kill-demo build export-snapshot restore-snapshot
+.PHONY: setup mock crawl backend frontend test test-backend eval kill-demo build export-snapshot restore-snapshot
 
 setup:
 	uv sync --locked
@@ -19,8 +19,11 @@ frontend:
 build:
 	cd frontend && npm run build
 
-test:
+test: build
 	.venv/bin/pytest backend/tests -v
+
+test-backend:
+	.venv/bin/pytest backend/tests -v -m "not frontend_build"
 
 eval:
 	.venv/bin/python scripts/run_evaluations.py

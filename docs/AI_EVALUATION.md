@@ -27,3 +27,18 @@ Dashboard selection sets the bounds for AI analytics. When no dates are selected
 [First fresh live run](../evaluations/final_quality/live_report.md) scored 25/30. [Follow-up live run](../evaluations/final_quality/followup/live_report.md) scored 29/30 with three passing independent SQL probes and one fallback (Q12). The [final deterministic run](../evaluations/final_quality/followup/deterministic/deterministic_report.md) scored 30/30.
 
 The [submission audit live run](../evaluations/submission_audit/live_report.md) scored **29/30**, with three independent numerical probes passing. Q12 used the expected movers tool and reported the −2.65 pp change from November 10 to 11. Q14 was the sole strict miss after an HTTP 429. The deterministic run scored 30/30. Scoring and historical reports were preserved.
+
+## November 29 strict rerun
+
+The strict rubric was unchanged. The previous 29/30 run missed Q14 after provider HTTP 429. The fresh run passed **9/30** and triggered 21 labeled deterministic fallbacks. The deterministic rerun passed **30/30** at 15.4 ms mean.
+
+| Cases | Classification | Evidence |
+|---|---|---|
+| Q05, Q07 | Provider failure | Gemini returned HTTP 503 |
+| Q06 | Provider failure | Provider timeout |
+| Q08–Q25 | Provider failure | Gemini returned HTTP 429 after bounded retries |
+| Q23 | Numeric probe passed on fallback | Strict live criteria still failed because the observed result came from the fallback |
+
+No additional failure category was established for this run. The provider path uses at most three attempts per request and a shared overall deadline. The evaluation retains each provider error and counts each fallback as a live failure. [Strict live results](../evaluations/desktop_audit/live_results.json) · [Deterministic results](../evaluations/desktop_audit/deterministic/deterministic_report.md)
+
+After restoring the tested Markdown drawer and adding matched placement evidence to competitor fallback answers, the final strict run scored **5/30**. All 25 prompts that called Gemini failed with HTTP 429 after bounded retries. The five guardrail cases passed. The fallback remains available and the final deterministic run passed **30/30** at 15.2 ms mean. Two novel questions exercised fallback scope. The first matched the 9.01% total, 9.01% organic and 0% sponsored for protein bar at S01 on November 14. The second identified Grainly at Viman Nagar, including a same-type sponsored slot gained between November 13 and 14. [Final live report](../evaluations/desktop_audit/final/live_report.md) · [Final deterministic report](../evaluations/desktop_audit/final/deterministic/deterministic_report.md) · [Novel question evidence](../evidence/desktop_audit_novel_questions.json)

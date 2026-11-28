@@ -268,7 +268,7 @@ def _load_coordinates(path: Path) -> dict[str, tuple[float, float]]:
 def main() -> None:
     _load_dotenv_if_present()
     parser = argparse.ArgumentParser(description="Collect Zepto results using a provider-approved interface")
-    parser.add_argument("--brand", default="", help="Brand to count in the coverage report")
+    parser.add_argument("--brand", default="Amul", help="Brand to count in the coverage report")
     parser.add_argument("--price-unit", choices=("rupee", "paise"), required=True,
                         help="Set the price unit documented by the approved interface")
     parser.add_argument("--locations-file", type=Path, required=True,

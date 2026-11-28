@@ -21,3 +21,9 @@
 - Deduplicated by `(product_id, store_id, day)`.
 - If multiple keywords report conflicting `in_stock` values on the same `(product_id, store_id, day)`, the observation is flagged and excluded under `exclude_conflicting_product_store_day`.
 - Absence from search results is never inferred as out of stock.
+
+## Latest measured day and competitor evidence
+
+The briefing selects the most recent validated day inside the active filters. The headline uses all eligible observations that day. Its previous-day change uses only the store-keyword pairs eligible on both the latest day and the preceding calendar day. When the matching cohort is smaller, the matched latest-day value can differ from the headline. Both values are shown. An unmeasured day or empty overlap leaves the comparison unavailable.
+
+Competitor examples use the same store, keyword, rank and placement type across those two days. They require a net decline for Peakfuel and a net gain for the competitor within that store-keyword pair. The views report the associated organic and sponsored changes in percentage points. They describe an observed ranking change and leave causation open.

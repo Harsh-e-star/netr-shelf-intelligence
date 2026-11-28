@@ -47,6 +47,20 @@ export interface DashboardSummary {
     }>;
   };
   briefing: {
+    latest_measured_day?: {
+      day: string;
+      total_visibility: number;
+      organic_visibility: number;
+      sponsored_visibility: number;
+      coverage_pct: number;
+      previous_day: string;
+      comparison: {
+        matched_pairs: number;
+        period_a_total: number;
+        period_b_total: number;
+        total_delta_pp: number;
+      } | null;
+    } | null;
     headline: string;
     movement: string;
     top_loss: string;
@@ -76,6 +90,7 @@ export interface DashboardSummary {
     organic_visibility: number | null;
     sponsored_visibility: number | null;
     unweighted_coverage_pct: number;
+    weighted_coverage_pct: number;
   }>;
   priority_actions: Array<{
     severity: string;
@@ -98,6 +113,21 @@ export interface DashboardSummary {
     observations: number;
   }>;
   competitors: {
+    matched_slot_changes?: Array<{
+      brand: string;
+      store_id: string;
+      store_name: string;
+      city: string;
+      keyword: string;
+      day: string;
+      previous_day: string;
+      slots: Array<{ position: number; sponsored: boolean }>;
+      peakfuel_delta_pp: number;
+      peakfuel_organic_delta_pp: number;
+      peakfuel_sponsored_delta_pp: number;
+      competitor_organic_delta_pp: number;
+      competitor_sponsored_delta_pp: number;
+    }>;
     brands: Array<{
       brand: string;
       organic_visibility: number;

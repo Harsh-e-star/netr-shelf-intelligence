@@ -1,0 +1,1 @@
+Heatmap verified against 48 real store results over four scopes; measured color bands visited: bg-emerald-300, bg-emerald-100, bg-emerald-700, bg-red-50.

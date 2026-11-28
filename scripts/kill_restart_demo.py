@@ -50,6 +50,13 @@ def main() -> None:
         crawler_proc.wait(timeout=5)
 
         c = connect(demo_db)
+        checkpoints = {
+            tuple(row) for row in c.execute("""
+                SELECT p.store_id, k.keyword, p.day, p.page FROM crawl_pages p
+                JOIN keywords k ON p.keyword_id=k.keyword_id WHERE p.status='complete'
+            """)
+        }
+        raw_checkpoint = c.execute("SELECT COALESCE(MAX(id),0) FROM raw_responses").fetchone()[0]
         mid_state = {
             "pages_complete": c.execute("SELECT COUNT(*) FROM crawl_pages WHERE status='complete'").fetchone()[0],
             "tasks_complete": c.execute("SELECT COUNT(*) FROM crawl_tasks WHERE status='complete'").fetchone()[0],
@@ -78,6 +85,9 @@ def main() -> None:
                 "SELECT COUNT(*) FROM (SELECT store_id, keyword_id, day, position, COUNT(*) cnt FROM search_results GROUP BY 1,2,3,4 HAVING cnt > 1)"
             ).fetchone()[0],
         }
+        refetches = sum(tuple(row) in checkpoints for row in c.execute("""
+            SELECT requested_store_id, keyword, day, page FROM raw_responses WHERE id > ?
+        """, (raw_checkpoint,)))
         c.close()
 
         evidence = {
@@ -85,6 +95,7 @@ def main() -> None:
             "post_resume_state": post_state,
             "resumed_more_pages": post_state["pages_complete"] > mid_state["pages_complete"],
             "zero_duplicates": post_state["duplicate_positions"] == 0,
+            "completed_pages_refetched": refetches,
         }
         ev_path = ROOT / "evidence" / "kill_restart_evidence.json"
         ev_path.parent.mkdir(parents=True, exist_ok=True)
@@ -92,6 +103,7 @@ def main() -> None:
         print("Kill-and-restart evidence:", json.dumps(evidence, indent=2))
         assert evidence["resumed_more_pages"]
         assert evidence["zero_duplicates"]
+        assert checkpoints and refetches == 0
     finally:
         srv.terminate()
         srv.wait(timeout=5)

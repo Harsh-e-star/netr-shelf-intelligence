@@ -1,6 +1,7 @@
 {
   "status": "blocked_pending_provider_authorization",
   "observed_on": "2026-11-28",
+  "selected_brand": "Amul",
   "required_combinations": 30,
   "verified_combinations": 0,
   "csv_rows": 0,

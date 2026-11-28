@@ -1,0 +1,1 @@
+Passed loading skeleton, recoverable dashboard 503 with scope preserved, sidebar collapse, 320px menu and Analyst keyboard shortcut.

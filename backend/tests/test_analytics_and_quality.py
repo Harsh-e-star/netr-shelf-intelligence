@@ -64,3 +64,52 @@ def test_rank_weighted_visibility_and_stock_conflict(tmp_path: Path):
         assert q["first_screen_measured"] == 2
     finally:
         conn.close()
+
+
+def test_morning_briefing_matches_adjacent_day_and_observed_slots(tmp_path):
+    from backend.app.ai.assistant import _format_deterministic_answer
+    from backend.app.analytics.engine import get_dashboard_summary
+    from backend.app.schemas.models import ToolTrace
+
+    with _seed_analytics_db(tmp_path / "briefing.db") as conn:
+        conn.executemany("INSERT INTO crawl_tasks VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
+            (store, 1, day, status, 2, 1, eligible, eligible, eligible, 1, None, day)
+            for store, day, status, eligible in [
+                ("S01", "2026-11-02", "complete", 1),
+                ("S02", "2026-11-02", "complete", 1),
+                ("S01", "2026-11-03", "pending", 0),
+                ("S01", "2026-11-05", "complete", 1),
+            ]
+        ])
+        conn.executemany("INSERT INTO search_results VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+            ("S01", 1, "2026-11-02", 1, "C1", "Brawn Bar", "Brawn", 90, 100, 1, 1, 1, "2026-11-02"),
+            ("S01", 1, "2026-11-02", 2, "P2", "Peakfuel Bar", "Peakfuel", 90, 100, 0, 0, 1, "2026-11-02"),
+            ("S02", 1, "2026-11-02", 1, "P1", "Peakfuel Bar", "Peakfuel", 90, 100, 1, 1, 1, "2026-11-02"),
+        ])
+        dashboard = get_dashboard_summary(conn, end_day="2026-11-03", keyword="protein bar")
+        briefing = dashboard["briefing"]["latest_measured_day"]
+        weight = 100 / MAX_TOP8_WEIGHT
+        assert briefing["day"] == "2026-11-02"
+        assert briefing["previous_day"] == "2026-11-01"
+        assert briefing["comparison"]["matched_pairs"] == 1
+        assert briefing["comparison"]["total_delta_pp"] == round(-weight, 2)
+        assert briefing["total_visibility"] != briefing["comparison"]["period_b_total"]
+        matches = dashboard["competitors"]["matched_slot_changes"]
+        assert len(matches) == 1
+        assert matches[0]["store_id"] == "S01"
+        assert matches[0]["brand"] == "Brawn"
+        assert matches[0]["slots"] == [{"position": 1, "sponsored": True}]
+        assert matches[0]["competitor_organic_delta_pp"] == 0
+        assert matches[0]["competitor_sponsored_delta_pp"] == round(weight, 2)
+        assert get_dashboard_summary(conn, store_id="S02", keyword="protein bar")["competitors"]["matched_slot_changes"] == []
+
+        fallback = _format_deterministic_answer([
+            ToolTrace(tool="get_competitor_changes", arguments={}, result=dashboard["competitors"]),
+        ], "2026-11-01", "2026-11-02")
+        assert "Brawn held #1 sponsored" in fallback
+        assert "(S01) for protein bar on 2026-11-02" in fallback
+
+        gap = get_dashboard_summary(conn, keyword="protein bar")["briefing"]["latest_measured_day"]
+        assert gap["day"] == "2026-11-05" and gap["total_visibility"] == 0
+        assert gap["comparison"] is None
+        assert get_dashboard_summary(conn, start_day="2026-11-03", end_day="2026-11-03")["briefing"]["latest_measured_day"] is None

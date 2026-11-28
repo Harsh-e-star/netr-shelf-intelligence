@@ -18,8 +18,8 @@
 
 ## ADR-005: Deterministic Analytics Shared by Dashboard and AI Tools
 - **Decision**: All numbers returned by `/api/analytics/*` and `/api/ai/ask` come from the same deterministic Python/SQLite analytics module. The LLM only selects tools and synthesizes natural language from tool outputs.
-- **Rationale**: Eliminates LLM arithmetic hallucinations and ensures dashboard KPIs and AI answers always agree.
+- **Rationale**: The dashboard and AI tools use the same calculations. Grounding, scope checks and independent numeric probes reduce the risk of incorrect model summaries.
 
 ## ADR-006: Respecting AWS WAF on Zepto (Part 1)
-- **Decision**: Do not bypass AWS WAF (`x-amzn-waf-action: challenge`) on `zeptonow.com`. Provide `part1_zepto/crawler/zepto_scraper.py` accepting a user-supplied browser session cookie (`ZEPTO_COOKIE`), and document the blocker honestly.
+- **Decision**: Use `part1_zepto/zepto_scraper.py` with explicitly configured provider-approved endpoints and delivery contexts. Normal browser observations document the search shape. Direct collection awaits approval and confirmed postal-to-store mappings.
 - **Rationale**: Circumventing anti-bot challenges violates platform terms and engineering ethics.

@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import sqlite3
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from backend.app.validation.quality_engine import get_quality_summary
@@ -537,7 +537,7 @@ def get_competitor_intelligence(
         ).fetchall()
     ]
     if not days:
-        return {"brands": [], "movers": []}
+        return {"brands": [], "movers": [], "matched_slot_changes": []}
     mid_day = days[max(0, len(days) // 2 - 1)]
 
     rows = conn.execute(
@@ -622,7 +622,12 @@ def get_competitor_intelligence(
                 }
             )
     movers.sort(key=lambda x: -(x["vis_gain"] * x["monthly_searches"]))
-    return {"brands": brands, "movers": movers[:15]}
+    latest = days[-1]
+    previous = (date.fromisoformat(latest) - timedelta(days=1)).isoformat()
+    slot_changes = _matched_slot_evidence(
+        conn, previous, latest, city=city, store_id=store_id, keyword=keyword,
+    ) if previous in days else []
+    return {"brands": brands, "movers": movers[:15], "matched_slot_changes": slot_changes}
 
 
 def get_store_performance(
@@ -663,6 +668,95 @@ def get_store_performance(
     return out
 
 
+def _latest_day_briefing(
+    conn: sqlite3.Connection, trends: list[dict[str, Any]], *, city: str | None,
+    store_id: str | None, keyword: str | None,
+) -> dict[str, Any] | None:
+    latest = next((row for row in reversed(trends) if row["total_visibility"] is not None), None)
+    if latest is None:
+        return None
+    day = latest["day"]
+    previous = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    matched = None
+    if any(row["day"] == previous and row["total_visibility"] is not None for row in trends):
+        matched = compare_periods(
+            conn, period_a_start=previous, period_a_end=previous, period_b_start=day, period_b_end=day,
+            city=city, store_id=store_id, keyword=keyword,
+        )
+    return {
+        "day": day, "total_visibility": latest["total_visibility"],
+        "organic_visibility": latest["organic_visibility"], "sponsored_visibility": latest["sponsored_visibility"],
+        "coverage_pct": latest["unweighted_coverage_pct"], "previous_day": previous,
+        "comparison": matched if matched and matched["matched_pairs"] else None,
+    }
+
+
+def _matched_slot_evidence(
+    conn: sqlite3.Connection, previous_day: str, latest_day: str, *,
+    city: str | None, store_id: str | None, keyword: str | None,
+) -> list[dict[str, Any]]:
+    """Look for same-position changes within matched, validated first screens."""
+    filters, params = _build_filter_sql(city=city, store_id=store_id, keyword=keyword)
+    rows = conn.execute(
+        f"""
+        SELECT ct.store_id, ct.keyword_id, s.name AS store_name, s.city, k.keyword,
+               k.monthly_searches, ct.day, sr.position, sr.sponsored, sr.brand
+        FROM crawl_tasks ct
+        JOIN crawl_tasks paired ON paired.store_id=ct.store_id AND paired.keyword_id=ct.keyword_id
+          AND paired.day=CASE WHEN ct.day=? THEN ? ELSE ? END
+          AND paired.first_screen_complete=1 AND paired.identity_valid=1
+        JOIN stores s ON s.store_id=ct.store_id
+        JOIN keywords k ON k.keyword_id=ct.keyword_id
+        LEFT JOIN search_results sr ON sr.store_id=ct.store_id AND sr.keyword_id=ct.keyword_id
+          AND sr.day=ct.day AND sr.position BETWEEN 1 AND 8
+        WHERE ct.day IN (?, ?) AND ct.first_screen_complete=1 AND ct.identity_valid=1 {filters}
+        """,
+        [previous_day, latest_day, previous_day, previous_day, latest_day, *params],
+    )
+    pairs = defaultdict(lambda: {previous_day: {}, latest_day: {}})
+    contexts = {}
+    for row in rows:
+        key = (row["store_id"], row["keyword_id"])
+        contexts[key] = row
+        if row["position"] is not None:
+            pairs[key][row["day"]][row["position"]] = (row["brand"], bool(row["sponsored"]))
+
+    evidence = []
+    for key, days in pairs.items():
+        before, after = days[previous_day], days[latest_day]
+        def shares(slots: dict, brand: str) -> tuple[float, float]:
+            return tuple(
+                100 * sum(RANK_WEIGHTS[pos] for pos, owner in slots.items() if owner == (brand, paid)) / MAX_TOP8_WEIGHT
+                for paid in (False, True)
+            )
+
+        old, new = shares(before, TARGET_BRAND), shares(after, TARGET_BRAND)
+        if sum(new) >= sum(old):
+            continue
+        handovers = defaultdict(list)
+        for pos, (brand, paid) in after.items():
+            if brand != TARGET_BRAND and before.get(pos) == (TARGET_BRAND, paid):
+                handovers[brand].append({"position": pos, "sponsored": paid})
+        context = contexts[key]
+        for brand, slots in handovers.items():
+            old_comp, new_comp = shares(before, brand), shares(after, brand)
+            if sum(new_comp) <= sum(old_comp):
+                continue
+            evidence.append({
+                "brand": brand, "store_id": key[0], "store_name": context["store_name"],
+                "city": context["city"], "keyword": context["keyword"], "monthly_searches": context["monthly_searches"],
+                "previous_day": previous_day, "day": latest_day, "slots": sorted(slots, key=lambda slot: slot["position"]),
+                "peakfuel_delta_pp": round(sum(new) - sum(old), 2),
+                "peakfuel_organic_delta_pp": round(new[0] - old[0], 2),
+                "peakfuel_sponsored_delta_pp": round(new[1] - old[1], 2),
+                "competitor_organic_delta_pp": round(new_comp[0] - old_comp[0], 2),
+                "competitor_sponsored_delta_pp": round(new_comp[1] - old_comp[1], 2),
+            })
+    return sorted(evidence, key=lambda row: (
+        row["peakfuel_delta_pp"] * row["monthly_searches"], row["store_id"], row["keyword"], row["brand"],
+    ))[:8]
+
+
 def get_dashboard_summary(
     conn: sqlite3.Connection,
     *,
@@ -685,6 +779,7 @@ def get_dashboard_summary(
     competitors = get_competitor_intelligence(conn, start_day=eff_start, end_day=eff_end, city=city, store_id=store_id, keyword=keyword)
     stores = get_store_performance(conn, start_day=eff_start, end_day=eff_end, city=city, store_id=store_id, keyword=keyword)
 
+    latest_day = _latest_day_briefing(conn, trends, city=city, store_id=store_id, keyword=keyword)
     # Period comparison (first half vs second half of selected range)
     comparison = None
     if len(trends) >= 2:
@@ -714,7 +809,7 @@ def get_dashboard_summary(
                     "scope": city or "All Cities",
                     "change_pp": chg,
                     "evidence": f"{kw['keyword']} ({kw['monthly_searches']:,}/mo) shifted {chg:+.2f} pp; top competitor: {kw['top_competitor']}",
-                    "recommended_action": f"Audit sponsored bids and organic rank defense on '{kw['keyword']}' against {kw['top_competitor']}.",
+                    "recommended_action": f"Check stock first, then review organic and sponsored placements for '{kw['keyword']}'.",
                     "confidence": f"{visibility['unweighted_coverage_pct']}% first-screen coverage",
                 }
             )
@@ -736,6 +831,7 @@ def get_dashboard_summary(
 
     # Deterministic Morning Briefing
     briefing = {
+        "latest_measured_day": latest_day,
         "headline": (
             f"Peakfuel averaged {visibility['total_visibility']}% first-screen rank-weighted visibility "
             f"({visibility['organic_visibility']}% organic, {visibility['sponsored_visibility']}% sponsored) "

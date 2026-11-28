@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
+import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.ai.assistant import answer_question
@@ -106,7 +107,9 @@ def test_out_of_range_non_november_guardrail(tmp_path: Path, monkeypatch):
         assert res.provider == "guardrail"
 
 
+@pytest.mark.frontend_build
 def test_root_serves_frontend_dist():
+    assert (Path(__file__).resolve().parents[2] / "frontend/dist/index.html").is_file(), "Run make build before the full integration suite"
     client = TestClient(app)
     r = client.get("/")
     assert r.status_code == 200

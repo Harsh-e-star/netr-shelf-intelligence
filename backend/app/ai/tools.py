@@ -199,7 +199,7 @@ TOOL_REGISTRY: dict[str, tuple[str, Callable[[sqlite3.Connection, dict[str, Any]
     "get_keyword_performance": ("List keyword details for keyword comparisons, change, search volume, or competitor context. For a single visibility scope use get_visibility.", tool_get_keyword_performance),
     "get_store_performance": ("List store-level rank-weighted visibility.", tool_get_store_performance),
     "get_city_performance": ("Compare city-level rank-weighted visibility.", tool_get_city_performance),
-    "get_competitor_changes": ("Show brand visibility shares and competitor gains.", tool_get_competitor_changes),
+    "get_competitor_changes": ("Show brand visibility shares, competitor gains and matched organic or sponsored first-screen slot changes by date, store and keyword.", tool_get_competitor_changes),
     "get_stock_issues": ("Show deduplicated search-observed out-of-stock issues by product and store.", tool_get_stock_issues),
     "get_product_history": ("Fetch daily rank and stock history for a specific product_id.", tool_get_product_history),
     "get_top_movers": ("Identify biggest visibility gainers and losers across keywords. For organic declines use organic_losers ranked by organic_change_pp. For timing use largest_observed_daily_drop, which identifies an observed change, without inferring sustained onset or cause.", tool_get_top_movers),

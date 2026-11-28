@@ -1,0 +1,35 @@
+{
+  "source": "snapshot",
+  "stores": 12,
+  "keywords": 12,
+  "days": 14,
+  "tasks": 2016,
+  "eligible": 2016,
+  "validated_pages": 5602,
+  "states": {
+    "complete": 1961,
+    "partial": 55
+  },
+  "empty": 70,
+  "matched_daily": [
+    144,
+    24.21,
+    23.95,
+    -0.26
+  ],
+  "matched_period": [
+    144,
+    27.61,
+    25.3,
+    -2.31
+  ],
+  "protein_bar_week_two_pct": 24.12,
+  "protein_bar_week_two_observations": 84,
+  "organic_pct": 25.04,
+  "sponsored_pct": 1.41,
+  "total_pct": 26.45,
+  "stock_pct": 93.3,
+  "excluded_stock_conflicts": 262,
+  "repeated_stock_pairs": 116,
+  "duplicates": 0
+}

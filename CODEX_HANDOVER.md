@@ -1,6 +1,6 @@
 # CODEX_HANDOVER.md — Netr Shelf Intelligence Master Handover
 
-**Latest audit:** Working Chrome verified Zepto search and three named location candidates. Exact delivery-store mapping and approved direct HTTP collection remain pending. The former guessed endpoints and approximate coordinates are historical. Use the current [Part 1 methodology](part1_zepto/PART1_WRITEUP.md), [location evidence](part1_zepto/location_verification.json), and [release report](docs/FINAL_RELEASE_REPORT.md).
+**Latest audit:** Working Chrome verified Zepto search and three named location candidates. Exact delivery-store mapping and approved direct HTTP collection remain pending. Use the current [Part 1 methodology](part1_zepto/PART1_WRITEUP.md), [location evidence](part1_zepto/location_verification.json), and [release report](docs/FINAL_RELEASE_REPORT.md).
 
 ## 1. Assignment Overview & Original Files
 - **Assignment**: Netr Founding Engineer take-home (**Deadline**: November 30, 2026, 11:59 PM IST; submit to `jai@trynetr.com`).
@@ -43,7 +43,7 @@
 │   ├── src/App.tsx, src/components/AskDrawer.tsx, src/types/dashboard.ts
 │   └── package.json / package-lock.json
 ├── part1_zepto/
-│   ├── zepto_scraper.py                         (Direct HTTP collector skeleton — UNVERIFIED endpoints)
+│   ├── zepto_scraper.py                         (Direct HTTP collector for provider-approved endpoints)
 │   └── PART1_WRITEUP.md                         (Blocker & DevTools instructions)
 ├── data/
 │   ├── quickshelf.db                            (13M gitignored runtime DB, 2,016 tasks crawled)
@@ -71,23 +71,21 @@
 
 ---
 
-## 5. Part 1 (Zepto) Complete Context & Continuation Plan
-- **Required 3 Localities**: `Koramangala 5th Block, 560095` (`12.9352, 77.6245`), `Whitefield (ITPL Main Road), 560066` (`12.9698, 77.7500`), `Yelahanka New Town, 560064` (`13.0998, 77.5844`).
-- **Required 10 Keywords**: `protein bar`, `peanut butter`, `greek yogurt`, `cold coffee`, `energy drink`, `dark chocolate`, `muesli`, `ice cream`, `chips`, `paneer`.
-- **What was attempted & observed**:
-  - `GET https://www.zeptonow.com` -> `HTTP 202`, `server: CloudFront`, `x-amzn-waf-action: challenge`, `content-length: 0`.
-  - `GET https://api.zepto.co.in/api/v1/user/customer/address/serviceability/` -> `HTTP 404` (`x-cache: Error from cloudfront`).
-  - Chrome DevTools MCP (`DevToolsActivePort`) was unavailable (remote debugging not enabled).
-- **Current Scraper (`part1_zepto/zepto_scraper.py`)**:
-  - Assumed/unverified endpoints: `ZEPTO_SERVICEABILITY_URL` (`https://api.zeptonow.com/api/v1/user/customer/address/serviceability/`), `ZEPTO_SEARCH_URL` (`https://api.zeptonow.com/api/v3/search`, `POST`).
-  - Unknown `sponsored` / `in stock` / `units available` remain blank `""`.
-  - Outputs `part1_zepto/output/zepto_results.csv` (exact 11 columns), `part1_zepto/output/coverage_report.json`, and sanitized `part1_zepto/raw_responses/sample_*.json`.
-- **Current Coverage**: **`0/30` combinations collected**. See [latest coverage and access plan](part1_zepto/PART1_WRITEUP.md)..
-- **Continuation**: Obtain a platform-approved route for direct HTTP collection or an official alternate requirement from Netr. Browser inspection is available for an authorized, normally functioning session. Keep credentials local and verify the actual contract and parser before collecting any rows.
+## 5. Part 1 (Zepto) context and continuation plan
+
+- **Brand** Amul.
+- **Required localities** Koramangala 5th Block 560095, Whitefield ITPL Main Road 560066, and Yelahanka New Town 560064.
+- **Required keywords** protein bar, peanut butter, greek yogurt, cold coffee, energy drink, dark chocolate, muesli, ice cream, chips, paneer.
+- **Browser observations** Search and three place candidates were verified. Exact postal-to-fulfillment-store mappings remain unverified. [Browser evidence](part1_zepto/BROWSER_OBSERVATIONS.md) · [Location evidence](part1_zepto/location_verification.json)
+- **Current collector** `part1_zepto/zepto_scraper.py` uses the observed GET search shape. Supply the provider-approved HTTPS endpoints through `ZEPTO_SERVICEABILITY_URL` and `ZEPTO_SEARCH_URL`, with verified local coordinates passed via `--locations-file`. The normalized serviceability adapter and parser are tested with synthetic fixtures. Confirm the authorized response contract before collecting live rows.
+- **Coverage** 0/30 direct combinations. The report documents unavailable units and unverified field semantics. [Current methodology](part1_zepto/PART1_WRITEUP.md)
+- **Continuation** Secure approved Zepto access and verified delivery points, or obtain assignment clarification from Netr. Keep credentials and verified location coordinates local.
 
 ---
 
-## 6. Part 2 Verified Results & Evidence
+## 6. Historical Part 2 Baseline
+
+See the [final release report](docs/FINAL_RELEASE_REPORT.md) for the November 29 tests and live evaluation.
 - **Crawl (`data/quickshelf.db`, `2026-11-28`)**: `2,016` tasks (`1,961` complete, `55` partial `502`s on `2026-11-09`, `0` failed, `0` quarantined, `70` legitimate empty, `5,602` validated pages, `6,265` requests, `661` retries, `100.0%` first-screen coverage, `97.27%` full-search coverage).
 - **Analytics**: Peakfuel `26.45%` weighted visibility (`25.04%` organic, `1.41%` sponsored), `-2.31 pp` matched WoW delta (`144` pairs), `protein bar` `-6.89 pp`, `93.3%` search-observed stock (`262` conflicts excluded).
 - **Tests**: `12/12` passed (`pytest backend/tests -v`).
@@ -104,11 +102,11 @@
 - **Runtimes**: Python `3.12.14` (`.venv`), Node.js `v24.21.0`, `npm 11.19.0`, `uv 0.12.18`.
 - **Lockfiles**: `uv.lock`, `frontend/package-lock.json`.
 - **Ports**: Mock server `:8765`, FastAPI backend `:8000`, Vite frontend `:5173`.
-- **Env Var Names** (configure in `.env`, never commit): `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `QUICKSHELF_BASE_URL`, `DATABASE_PATH`, `CORS_ORIGINS`, `ZEPTO_COOKIE`, `ZEPTO_AUTH_TOKEN`, `ZEPTO_SERVICEABILITY_URL`, `ZEPTO_SEARCH_URL`.
+- **Env Var Names** (configure in `.env`, never commit): `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, `QUICKSHELF_BASE_URL`, `DATABASE_PATH`, `CORS_ORIGINS`, `ZEPTO_SERVICEABILITY_URL`, `ZEPTO_SEARCH_URL`.
 - **Key Commands**:
   - `make mock` / `make crawl` / `make restore-snapshot`
   - `make backend` / `make frontend` / `make build`
-  - `make test` / `make eval` / `make kill-demo`
+  - `make test-backend` / `make test` (includes the frontend build) / `make eval` / `make kill-demo`
 
 ---
 

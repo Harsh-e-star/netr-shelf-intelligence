@@ -1,0 +1,98 @@
+[
+  {
+    "request": {
+      "question": "At store S01 for protein bar on November 14, what was Peakfuel's total visibility, with the paid and organic breakdown?",
+      "start_day": "2026-11-14",
+      "end_day": "2026-11-14",
+      "store_id": "S01",
+      "keyword": "protein bar"
+    },
+    "provider": "deterministic-fallback",
+    "answer": "**Grounded Deterministic Analysis** (date range: `2026-11-14` to `2026-11-14`):\n- **Koramangala** (Bengaluru): 9.01% total visibility.\n- **Visibility**: Total `9.01%` (Organic `9.01%`, Sponsored `0.0%`, Ad dependency `0.0%`) across `1`/`1` observations (`100.0%` weighted coverage).\n- **Keyword `protein bar`** (92,000/mo): Organic `9.01%`, Sponsored `0.0%`, Change unavailable, Top competitor: `Brawn`.",
+    "grounded": true,
+    "error": "LLM tool-calling failed (HTTP 429); using deterministic fallback.",
+    "interpreted_date_range": [
+      "2026-11-14",
+      "2026-11-14"
+    ],
+    "traces": [
+      {
+        "tool": "get_store_performance",
+        "arguments": {
+          "start_day": "2026-11-14",
+          "end_day": "2026-11-14",
+          "city": null,
+          "store_id": "S01",
+          "keyword": "protein bar"
+        }
+      },
+      {
+        "tool": "get_visibility",
+        "arguments": {
+          "start_day": "2026-11-14",
+          "end_day": "2026-11-14",
+          "city": null,
+          "store_id": "S01",
+          "keyword": "protein bar"
+        }
+      },
+      {
+        "tool": "get_keyword_performance",
+        "arguments": {
+          "start_day": "2026-11-14",
+          "end_day": "2026-11-14",
+          "city": null,
+          "store_id": "S01",
+          "keyword": "protein bar"
+        }
+      }
+    ]
+  },
+  {
+    "request": {
+      "question": "Did Peakfuel lose any sponsored first-screen slots to a competitor from November 13 to November 14? Give the observed store and keyword.",
+      "start_day": "2026-11-13",
+      "end_day": "2026-11-14"
+    },
+    "provider": "deterministic-fallback",
+    "answer": "**Grounded Deterministic Analysis** (date range: `2026-11-13` to `2026-11-14`):\n- **Brand `Brawn`**: Total `30.11%` (Organic `18.15%`, Sponsored `11.96%`).\n- **Brand `Peakfuel`**: Total `24.08%` (Organic `22.64%`, Sponsored `1.44%`).\n- **Brand `Nutrova`**: Total `16.34%` (Organic `11.09%`, Sponsored `5.25%`).\n- **Brand `Grainly`**: Total `11.43%` (Organic `6.34%`, Sponsored `5.09%`).\n  - Mover: `Nutrova` gained `+13.73` visibility pts on `oats` in `Pune`.\n  - Mover: `Brawn` gained `+21.42` visibility pts on `muesli` in `Pune`.\n  - Mover: `Brawn` gained `+9.13` visibility pts on `peanut butter` in `Pune`.\n  - **Matched slots:** Grainly held #5 sponsored at Viman Nagar (S09) for oats on 2026-11-14; Peakfuel held those slots on 2026-11-13. This is an observed ranking change.\n  - **Matched slots:** Grainly held #4 organic, #5 sponsored at Viman Nagar (S09) for peanut butter on 2026-11-14; Peakfuel held those slots on 2026-11-13. This is an observed ranking change.\n  - **Matched slots:** Brawn held #7 organic at Wakad (S12) for peanut butter on 2026-11-14; Peakfuel held those slots on 2026-11-13. This is an observed ranking change.\n- **Whitefield** (Bengaluru): 18.51% total visibility.\n- **HSR Layout** (Bengaluru): 20.06% total visibility.\n- **Hebbal** (Bengaluru): 20.65% total visibility.\n- **Indiranagar** (Bengaluru): 22.61% total visibility.\n- **Indiranagar 100ft Rd** (Bengaluru): 22.61% total visibility.\n- **Visibility**: Total `24.08%` (Organic `22.64%`, Sponsored `1.44%`, Ad dependency `6.0%`) across `288`/`288` observations (`100.0%` weighted coverage).",
+    "grounded": true,
+    "error": "LLM tool-calling failed (HTTP 429); using deterministic fallback.",
+    "interpreted_date_range": [
+      "2026-11-13",
+      "2026-11-14"
+    ],
+    "traces": [
+      {
+        "tool": "get_competitor_changes",
+        "arguments": {
+          "start_day": "2026-11-13",
+          "end_day": "2026-11-14",
+          "city": null,
+          "store_id": null,
+          "keyword": null
+        }
+      },
+      {
+        "tool": "get_store_performance",
+        "arguments": {
+          "start_day": "2026-11-13",
+          "end_day": "2026-11-14",
+          "city": null,
+          "store_id": null,
+          "keyword": null
+        }
+      },
+      {
+        "tool": "get_visibility",
+        "arguments": {
+          "start_day": "2026-11-13",
+          "end_day": "2026-11-14",
+          "city": null,
+          "store_id": null,
+          "keyword": null
+        }
+      }
+    ]
+  }
+]

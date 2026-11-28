@@ -1,0 +1,890 @@
+{
+  "base_url": "http://127.0.0.1:8022",
+  "console_errors": [],
+  "page_errors": [],
+  "viewports": {
+    "1280x800": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "docOverflow": false,
+      "cardRects": [
+        {
+          "x": 232,
+          "y": 466,
+          "width": 605,
+          "height": 410
+        },
+        {
+          "x": 853,
+          "y": 466,
+          "width": 403,
+          "height": 410
+        }
+      ],
+      "kpiRects": [
+        {
+          "x": 232,
+          "y": 133,
+          "width": 161,
+          "height": 141
+        },
+        {
+          "x": 405,
+          "y": 133,
+          "width": 161,
+          "height": 141
+        },
+        {
+          "x": 577,
+          "y": 133,
+          "width": 161,
+          "height": 141
+        },
+        {
+          "x": 750,
+          "y": 133,
+          "width": 161,
+          "height": 141
+        },
+        {
+          "x": 923,
+          "y": 133,
+          "width": 161,
+          "height": 141
+        },
+        {
+          "x": 1095,
+          "y": 133,
+          "width": 161,
+          "height": 141
+        }
+      ],
+      "qualityCollapsed": true,
+      "divLabels": [
+        "energy bar",
+        "protein bar",
+        "whey protein",
+        "dark chocolate",
+        "granola",
+        "oats",
+        "matcha powder",
+        "muesli",
+        "protein cookies",
+        "peanut butter",
+        "protein shake",
+        "trail mix"
+      ],
+      "stockHeaders": [
+        {
+          "text": "Product",
+          "textLeft": 780,
+          "textRight": 834,
+          "cellLeft": 770,
+          "cellRight": 855
+        },
+        {
+          "text": "Store",
+          "textLeft": 863,
+          "textRight": 899,
+          "cellLeft": 855,
+          "cellRight": 977
+        },
+        {
+          "text": "Availability",
+          "textLeft": 998,
+          "textRight": 1073,
+          "cellLeft": 977,
+          "cellRight": 1081
+        },
+        {
+          "text": "Streak",
+          "textLeft": 1089,
+          "textRight": 1134,
+          "cellLeft": 1081,
+          "cellRight": 1142
+        },
+        {
+          "text": "Status",
+          "textLeft": 1152,
+          "textRight": 1195,
+          "cellLeft": 1142,
+          "cellRight": 1238
+        }
+      ],
+      "stockStatuses": [
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock"
+      ],
+      "heatLegend": [
+        "<12%",
+        "12–20%",
+        "20–26%",
+        "26–32%",
+        "≥32%",
+        "Unmeasured"
+      ],
+      "tableClips": [
+        {
+          "label": "Keyword visibility results",
+          "scrollW": 468,
+          "clientW": 468
+        },
+        {
+          "label": "Stock availability results",
+          "scrollW": 468,
+          "clientW": 468
+        }
+      ]
+    },
+    "1440x900": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "docOverflow": false,
+      "cardRects": [
+        {
+          "x": 232,
+          "y": 421,
+          "width": 701,
+          "height": 410
+        },
+        {
+          "x": 949,
+          "y": 421,
+          "width": 467,
+          "height": 410
+        }
+      ],
+      "kpiRects": [
+        {
+          "x": 232,
+          "y": 103,
+          "width": 187,
+          "height": 126
+        },
+        {
+          "x": 431,
+          "y": 103,
+          "width": 187,
+          "height": 126
+        },
+        {
+          "x": 631,
+          "y": 103,
+          "width": 187,
+          "height": 126
+        },
+        {
+          "x": 830,
+          "y": 103,
+          "width": 187,
+          "height": 126
+        },
+        {
+          "x": 1029,
+          "y": 103,
+          "width": 187,
+          "height": 126
+        },
+        {
+          "x": 1229,
+          "y": 103,
+          "width": 187,
+          "height": 126
+        }
+      ],
+      "qualityCollapsed": true,
+      "divLabels": [
+        "energy bar",
+        "protein bar",
+        "whey protein",
+        "dark chocolate",
+        "granola",
+        "oats",
+        "matcha powder",
+        "muesli",
+        "protein cookies",
+        "peanut butter",
+        "protein shake",
+        "trail mix"
+      ],
+      "stockHeaders": [
+        {
+          "text": "Product",
+          "textLeft": 860,
+          "textRight": 914,
+          "cellLeft": 850,
+          "cellRight": 1015
+        },
+        {
+          "text": "Store",
+          "textLeft": 1023,
+          "textRight": 1059,
+          "cellLeft": 1015,
+          "cellRight": 1137
+        },
+        {
+          "text": "Availability",
+          "textLeft": 1158,
+          "textRight": 1233,
+          "cellLeft": 1137,
+          "cellRight": 1241
+        },
+        {
+          "text": "Streak",
+          "textLeft": 1249,
+          "textRight": 1294,
+          "cellLeft": 1241,
+          "cellRight": 1302
+        },
+        {
+          "text": "Status",
+          "textLeft": 1312,
+          "textRight": 1355,
+          "cellLeft": 1302,
+          "cellRight": 1398
+        }
+      ],
+      "stockStatuses": [
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock"
+      ],
+      "heatLegend": [
+        "<12%",
+        "12–20%",
+        "20–26%",
+        "26–32%",
+        "≥32%",
+        "Unmeasured"
+      ],
+      "tableClips": [
+        {
+          "label": "Keyword visibility results",
+          "scrollW": 548,
+          "clientW": 548
+        },
+        {
+          "label": "Stock availability results",
+          "scrollW": 548,
+          "clientW": 548
+        }
+      ]
+    },
+    "1536x864": {
+      "scrollWidth": 1536,
+      "innerWidth": 1536,
+      "docOverflow": false,
+      "cardRects": [
+        {
+          "x": 232,
+          "y": 421,
+          "width": 758,
+          "height": 410
+        },
+        {
+          "x": 1006,
+          "y": 421,
+          "width": 506,
+          "height": 410
+        }
+      ],
+      "kpiRects": [
+        {
+          "x": 232,
+          "y": 103,
+          "width": 203,
+          "height": 126
+        },
+        {
+          "x": 447,
+          "y": 103,
+          "width": 203,
+          "height": 126
+        },
+        {
+          "x": 663,
+          "y": 103,
+          "width": 203,
+          "height": 126
+        },
+        {
+          "x": 878,
+          "y": 103,
+          "width": 203,
+          "height": 126
+        },
+        {
+          "x": 1093,
+          "y": 103,
+          "width": 203,
+          "height": 126
+        },
+        {
+          "x": 1309,
+          "y": 103,
+          "width": 203,
+          "height": 126
+        }
+      ],
+      "qualityCollapsed": true,
+      "divLabels": [
+        "energy bar",
+        "protein bar",
+        "whey protein",
+        "dark chocolate",
+        "granola",
+        "oats",
+        "matcha powder",
+        "muesli",
+        "protein cookies",
+        "peanut butter",
+        "protein shake",
+        "trail mix"
+      ],
+      "stockHeaders": [
+        {
+          "text": "Product",
+          "textLeft": 908,
+          "textRight": 962,
+          "cellLeft": 898,
+          "cellRight": 1111
+        },
+        {
+          "text": "Store",
+          "textLeft": 1119,
+          "textRight": 1155,
+          "cellLeft": 1111,
+          "cellRight": 1233
+        },
+        {
+          "text": "Availability",
+          "textLeft": 1254,
+          "textRight": 1329,
+          "cellLeft": 1233,
+          "cellRight": 1337
+        },
+        {
+          "text": "Streak",
+          "textLeft": 1345,
+          "textRight": 1390,
+          "cellLeft": 1337,
+          "cellRight": 1398
+        },
+        {
+          "text": "Status",
+          "textLeft": 1408,
+          "textRight": 1451,
+          "cellLeft": 1398,
+          "cellRight": 1494
+        }
+      ],
+      "stockStatuses": [
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock"
+      ],
+      "heatLegend": [
+        "<12%",
+        "12–20%",
+        "20–26%",
+        "26–32%",
+        "≥32%",
+        "Unmeasured"
+      ],
+      "tableClips": [
+        {
+          "label": "Keyword visibility results",
+          "scrollW": 596,
+          "clientW": 596
+        },
+        {
+          "label": "Stock availability results",
+          "scrollW": 596,
+          "clientW": 596
+        }
+      ]
+    },
+    "1728x1117": {
+      "scrollWidth": 1728,
+      "innerWidth": 1728,
+      "docOverflow": false,
+      "cardRects": [
+        {
+          "x": 232,
+          "y": 401,
+          "width": 874,
+          "height": 410
+        },
+        {
+          "x": 1122,
+          "y": 401,
+          "width": 582,
+          "height": 410
+        }
+      ],
+      "kpiRects": [
+        {
+          "x": 232,
+          "y": 103,
+          "width": 235,
+          "height": 126
+        },
+        {
+          "x": 479,
+          "y": 103,
+          "width": 235,
+          "height": 126
+        },
+        {
+          "x": 727,
+          "y": 103,
+          "width": 235,
+          "height": 126
+        },
+        {
+          "x": 974,
+          "y": 103,
+          "width": 235,
+          "height": 126
+        },
+        {
+          "x": 1221,
+          "y": 103,
+          "width": 235,
+          "height": 126
+        },
+        {
+          "x": 1469,
+          "y": 103,
+          "width": 235,
+          "height": 126
+        }
+      ],
+      "qualityCollapsed": true,
+      "divLabels": [
+        "energy bar",
+        "protein bar",
+        "whey protein",
+        "dark chocolate",
+        "granola",
+        "oats",
+        "matcha powder",
+        "muesli",
+        "protein cookies",
+        "peanut butter",
+        "protein shake",
+        "trail mix"
+      ],
+      "stockHeaders": [
+        {
+          "text": "Product",
+          "textLeft": 1004,
+          "textRight": 1058,
+          "cellLeft": 994,
+          "cellRight": 1255
+        },
+        {
+          "text": "Store",
+          "textLeft": 1263,
+          "textRight": 1300,
+          "cellLeft": 1255,
+          "cellRight": 1393
+        },
+        {
+          "text": "Availability",
+          "textLeft": 1426,
+          "textRight": 1502,
+          "cellLeft": 1393,
+          "cellRight": 1510
+        },
+        {
+          "text": "Streak",
+          "textLeft": 1525,
+          "textRight": 1570,
+          "cellLeft": 1510,
+          "cellRight": 1578
+        },
+        {
+          "text": "Status",
+          "textLeft": 1588,
+          "textRight": 1631,
+          "cellLeft": 1578,
+          "cellRight": 1686
+        }
+      ],
+      "stockStatuses": [
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock"
+      ],
+      "heatLegend": [
+        "<12%",
+        "12–20%",
+        "20–26%",
+        "26–32%",
+        "≥32%",
+        "Unmeasured"
+      ],
+      "tableClips": [
+        {
+          "label": "Keyword visibility results",
+          "scrollW": 692,
+          "clientW": 692
+        },
+        {
+          "label": "Stock availability results",
+          "scrollW": 692,
+          "clientW": 692
+        }
+      ]
+    },
+    "1920x1080": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "docOverflow": false,
+      "cardRects": [
+        {
+          "x": 232,
+          "y": 401,
+          "width": 989,
+          "height": 410
+        },
+        {
+          "x": 1237,
+          "y": 401,
+          "width": 659,
+          "height": 410
+        }
+      ],
+      "kpiRects": [
+        {
+          "x": 232,
+          "y": 103,
+          "width": 267,
+          "height": 126
+        },
+        {
+          "x": 511,
+          "y": 103,
+          "width": 267,
+          "height": 126
+        },
+        {
+          "x": 791,
+          "y": 103,
+          "width": 267,
+          "height": 126
+        },
+        {
+          "x": 1070,
+          "y": 103,
+          "width": 267,
+          "height": 126
+        },
+        {
+          "x": 1349,
+          "y": 103,
+          "width": 267,
+          "height": 126
+        },
+        {
+          "x": 1629,
+          "y": 103,
+          "width": 267,
+          "height": 126
+        }
+      ],
+      "qualityCollapsed": true,
+      "divLabels": [
+        "energy bar",
+        "protein bar",
+        "whey protein",
+        "dark chocolate",
+        "granola",
+        "oats",
+        "matcha powder",
+        "muesli",
+        "protein cookies",
+        "peanut butter",
+        "protein shake",
+        "trail mix"
+      ],
+      "stockHeaders": [
+        {
+          "text": "Product",
+          "textLeft": 1100,
+          "textRight": 1154,
+          "cellLeft": 1090,
+          "cellRight": 1387
+        },
+        {
+          "text": "Store",
+          "textLeft": 1395,
+          "textRight": 1432,
+          "cellLeft": 1387,
+          "cellRight": 1544
+        },
+        {
+          "text": "Availability",
+          "textLeft": 1594,
+          "textRight": 1670,
+          "cellLeft": 1544,
+          "cellRight": 1678
+        },
+        {
+          "text": "Streak",
+          "textLeft": 1702,
+          "textRight": 1747,
+          "cellLeft": 1678,
+          "cellRight": 1755
+        },
+        {
+          "text": "Status",
+          "textLeft": 1765,
+          "textRight": 1808,
+          "cellLeft": 1755,
+          "cellRight": 1878
+        }
+      ],
+      "stockStatuses": [
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock"
+      ],
+      "heatLegend": [
+        "<12%",
+        "12–20%",
+        "20–26%",
+        "26–32%",
+        "≥32%",
+        "Unmeasured"
+      ],
+      "tableClips": [
+        {
+          "label": "Keyword visibility results",
+          "scrollW": 788,
+          "clientW": 788
+        },
+        {
+          "label": "Stock availability results",
+          "scrollW": 788,
+          "clientW": 788
+        }
+      ]
+    },
+    "2560x1440": {
+      "scrollWidth": 2560,
+      "innerWidth": 2560,
+      "docOverflow": false,
+      "cardRects": [
+        {
+          "x": 488,
+          "y": 385,
+          "width": 1066,
+          "height": 410
+        },
+        {
+          "x": 1570,
+          "y": 385,
+          "width": 710,
+          "height": 410
+        }
+      ],
+      "kpiRects": [
+        {
+          "x": 488,
+          "y": 103,
+          "width": 289,
+          "height": 126
+        },
+        {
+          "x": 789,
+          "y": 103,
+          "width": 289,
+          "height": 126
+        },
+        {
+          "x": 1089,
+          "y": 103,
+          "width": 289,
+          "height": 126
+        },
+        {
+          "x": 1390,
+          "y": 103,
+          "width": 289,
+          "height": 126
+        },
+        {
+          "x": 1691,
+          "y": 103,
+          "width": 289,
+          "height": 126
+        },
+        {
+          "x": 1991,
+          "y": 103,
+          "width": 289,
+          "height": 126
+        }
+      ],
+      "qualityCollapsed": true,
+      "divLabels": [
+        "energy bar",
+        "protein bar",
+        "whey protein",
+        "dark chocolate",
+        "granola",
+        "oats",
+        "matcha powder",
+        "muesli",
+        "protein cookies",
+        "peanut butter",
+        "protein shake",
+        "trail mix"
+      ],
+      "stockHeaders": [
+        {
+          "text": "Product",
+          "textLeft": 1420,
+          "textRight": 1474,
+          "cellLeft": 1410,
+          "cellRight": 1732
+        },
+        {
+          "text": "Store",
+          "textLeft": 1740,
+          "textRight": 1776,
+          "cellLeft": 1732,
+          "cellRight": 1901
+        },
+        {
+          "text": "Availability",
+          "textLeft": 1962,
+          "textRight": 2037,
+          "cellLeft": 1901,
+          "cellRight": 2045
+        },
+        {
+          "text": "Streak",
+          "textLeft": 2076,
+          "textRight": 2121,
+          "cellLeft": 2045,
+          "cellRight": 2129
+        },
+        {
+          "text": "Status",
+          "textLeft": 2139,
+          "textRight": 2182,
+          "cellLeft": 2129,
+          "cellRight": 2262
+        }
+      ],
+      "stockStatuses": [
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock",
+        "Out of stock"
+      ],
+      "heatLegend": [
+        "<12%",
+        "12–20%",
+        "20–26%",
+        "26–32%",
+        "≥32%",
+        "Unmeasured"
+      ],
+      "tableClips": [
+        {
+          "label": "Keyword visibility results",
+          "scrollW": 852,
+          "clientW": 852
+        },
+        {
+          "label": "Stock availability results",
+          "scrollW": 852,
+          "clientW": 852
+        }
+      ]
+    },
+    "768x1024": {
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    "390x844": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    "320x844": {
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false
+    }
+  },
+  "interactions": {
+    "quality_panel": true,
+    "kpi_explanation": true,
+    "series_toggles": true,
+    "keyword_pagination": true,
+    "stock_pagination": true,
+    "heatmap_store_filter_and_reset": true,
+    "action_evidence_expand": true,
+    "expand_chart_modal_escape": true,
+    "ai_analyst": true
+  },
+  "axe": [
+    {
+      "label": "desktop_1440_overview",
+      "violations": []
+    },
+    {
+      "label": "desktop_1440_quality_open",
+      "violations": []
+    },
+    {
+      "label": "desktop_1440_analyst_open",
+      "violations": []
+    },
+    {
+      "label": "mobile_390_overview",
+      "violations": []
+    },
+    {
+      "label": "mobile_390_analyst_open",
+      "violations": []
+    },
+    {
+      "label": "mobile_320_overview",
+      "violations": []
+    }
+  ],
+  "api_cross_check": {
+    "window_total": 26.45,
+    "latest_day_total": 23.95,
+    "organic": 25.04,
+    "sponsored": 1.41,
+    "stock_pct": 93.3,
+    "weighted_cov": 100,
+    "verified_in_dom": true
+  }
+}

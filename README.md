@@ -21,7 +21,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full system diagram.
 
 ---
 
-## 2. Quick Start (Fresh Clone)
+## Exact Commands to Run the Project
 
 ### Prerequisites
 - Python 3.10+ and [`uv`](https://docs.astral.sh/uv/)
@@ -67,9 +67,10 @@ cp .env.example .env
 
 ```bash
 npm test --prefix frontend  # Analyst Markdown and display regressions
-make build      # TypeScript check + Vite production build
-make test       # Backend pytest, including the built frontend mount
-make kill-demo  # Abruptly SIGKILL crawler mid-run, restart, and verify 0 duplicates
+make test-backend  # Backend-only tests, with no frontend build required
+make test          # Builds the frontend, then runs the full backend suite
+make build         # Standalone TypeScript check and Vite production build
+make kill-demo     # SIGKILL, resume, and check duplicates and completed-page refetches
 make eval       # Runs live with a configured key, deterministic otherwise
 ```
 
@@ -85,9 +86,29 @@ To retain prior output, use `.venv/bin/python scripts/run_evaluations.py --requi
 
 ---
 
-## 5. Known Limitations & Documentation Index
+## Main Engineering Decisions
 
-- **Part 1 Zepto is blocked (0/30).** Normal Chrome search works and all three area candidates were selected. Exact delivery-store mapping and direct HTTP collection await a provider-approved route. The collector is covered by synthetic tests. See [methodology](part1_zepto/PART1_WRITEUP.md) and [coverage evidence](part1_zepto/coverage_report.json).
+- SQLite WAL and atomic page commits keep the checkpoint and accepted rows consistent after interruption. Raw response validation protects the analytical dataset from silent failures.
+- The API and read-only AI tools share one deterministic analytics engine. The analyst cites scoped tool results and has a labeled fallback when its provider cannot finish.
+- The briefing pairs the latest measured day with the immediately preceding day using shared store-keyword coverage. The trend charts also retain selected-period and weekly views. [Engineering decisions](docs/ENGINEERING_DECISIONS.md)
+
+## What I Deliberately Left Out
+
+- A distributed scheduler and analytical warehouse. The local mock workload fits SQLite and one resumable crawler, which a reviewer can reproduce directly.
+- Inventory quantities and causal explanations for ranking changes. The API supplies search-observed stock flags and rankings, which support availability and observed displacement.
+- Zepto live samples and CSV rows pending authorized access and verified delivery-store mappings. The collection code, current methodology and coverage report describe the available evidence.
+
+## Scaling to 40 Stores × 150 Keywords × 4 Daily Crawls
+
+That workload creates 24,000 daily tasks and up to 72,000 search pages at three pages per task. Partition by store and scheduled window, enforce provider limits through a shared limiter, persist idempotent page checkpoints and raw payloads, and precompute scoped aggregates as read concurrency grows. [Capacity and migration plan](docs/PRODUCTION_SCALING.md)
+
+## Where I Disagreed With AI-Generated Code
+
+I replaced the suggested end-of-task checkpoint with atomic per-page commits to preserve completed work after termination. I also rejected sending the raw database to the LLM and supplied scoped deterministic metrics through typed read-only tools. [Decision examples](docs/AI_DISAGREEMENTS.md)
+
+## Known Limitations & Documentation Index
+
+- **Part 1 Zepto for Amul is blocked (0/30).** Normal Chrome search works and all three area candidates were selected. Exact delivery-store mapping and direct HTTP collection await a provider-approved route. The collector is covered by synthetic tests. See [methodology](part1_zepto/PART1_WRITEUP.md) and [coverage evidence](part1_zepto/coverage_report.json).
 - [Dashboard design and verification](docs/UI_UX_REPORT.md) · [Release verification](docs/FINAL_RELEASE_REPORT.md)
 - [Traceability Matrix](docs/TRACEABILITY_MATRIX.md) · [Final Release Report](docs/FINAL_RELEASE_REPORT.md) · [Interview Guide](docs/INTERVIEW_GUIDE.md)
 - [Independent Audit](docs/INDEPENDENT_ENGINEERING_AUDIT.md) · [Engineering Decisions](docs/ENGINEERING_DECISIONS.md) · [Metric Definitions](docs/METRIC_DEFINITIONS.md)

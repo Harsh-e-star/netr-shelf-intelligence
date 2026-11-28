@@ -139,10 +139,12 @@ def _format_deterministic_answer(traces: list[ToolTrace], start_day: str | None,
             )
         elif t.tool == "get_keyword_performance" and isinstance(res, dict):
             for kw in res.get("keywords", [])[:5]:
+                change = kw["visibility_change_pp"]
+                change_text = f"`{change:+.2f} pp`" if change is not None else "unavailable"
                 parts.append(
                     f"- **Keyword `{kw['keyword']}`** ({kw['monthly_searches']:,}/mo): "
                     f"Organic `{kw['organic_visibility']}%`, Sponsored `{kw['sponsored_visibility']}%`, "
-                    f"Change `{kw['visibility_change_pp']} pp`, Top competitor: `{kw['top_competitor']}`."
+                    f"Change {change_text}, Top competitor: `{kw['top_competitor']}`."
                 )
         elif t.tool == "get_stock_issues" and isinstance(res, dict):
             parts.append(
@@ -163,6 +165,18 @@ def _format_deterministic_answer(traces: list[ToolTrace], start_day: str | None,
             for m in res.get("movers", [])[:3]:
                 parts.append(
                     f"  - Mover: `{m['brand']}` gained `+{m['vis_gain']}` visibility pts on `{m['keyword']}` in `{m['city']}`."
+                )
+            examples = res.get("matched_slot_changes", [])
+            examples = sorted(examples, key=lambda row: not any(slot["sponsored"] for slot in row["slots"]))
+            for row in examples[:3]:
+                slots = ", ".join(
+                    f"#{slot['position']} {'sponsored' if slot['sponsored'] else 'organic'}"
+                    for slot in row["slots"]
+                )
+                parts.append(
+                    f"  - **Matched slots:** {row['brand']} held {slots} at {row['store_name']} "
+                    f"({row['store_id']}) for {row['keyword']} on {row['day']}; Peakfuel held "
+                    f"those slots on {row['previous_day']}. This is an observed ranking change."
                 )
         elif t.tool == "get_store_performance" and isinstance(res, dict):
             stores = sorted(

@@ -1,0 +1,192 @@
+{
+  "ground_truth_snapshot": {
+    "total_tasks": 2016,
+    "first_screen_measured": 2016,
+    "partial_searches": 55,
+    "overall_total_visibility": 26.45,
+    "overall_organic_visibility": 25.04,
+    "overall_sponsored_visibility": 1.41
+  },
+  "expectations": [
+    {
+      "id": "Q01",
+      "category": "visibility_summary",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q02",
+      "category": "organic_vs_sponsored",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q03",
+      "category": "ad_dependency",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q04",
+      "category": "keyword_specific",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q05",
+      "category": "keyword_specific",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q06",
+      "category": "keyword_specific",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q07",
+      "category": "keyword_specific",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q08",
+      "category": "keyword_specific",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q09",
+      "category": "keyword_specific",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q10",
+      "category": "genuine_empty",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q11",
+      "category": "top_movers",
+      "expected_tool": "get_top_movers",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q12",
+      "category": "top_movers",
+      "expected_tool": "get_top_movers",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q13",
+      "category": "city_comparison",
+      "expected_tool": "get_city_performance",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q14",
+      "category": "city_comparison",
+      "expected_tool": "get_city_performance",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q15",
+      "category": "store_comparison",
+      "expected_tool": "get_store_performance",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q16",
+      "category": "store_comparison",
+      "expected_tool": "get_store_performance",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q17",
+      "category": "competitor_gains",
+      "expected_tool": "get_competitor_changes",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q18",
+      "category": "competitor_gains",
+      "expected_tool": "get_competitor_changes",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q19",
+      "category": "stock_issues",
+      "expected_tool": "get_stock_issues",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q20",
+      "category": "stock_issues",
+      "expected_tool": "get_stock_issues",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q21",
+      "category": "relative_date",
+      "expected_tool": "get_visibility",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q22",
+      "category": "relative_date",
+      "expected_tool": "compare_periods",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q23",
+      "category": "data_quality",
+      "expected_tool": "get_data_quality",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q24",
+      "category": "data_quality",
+      "expected_tool": "get_data_quality",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q25",
+      "category": "data_quality",
+      "expected_tool": "get_data_quality",
+      "expect_refusal": false
+    },
+    {
+      "id": "Q26",
+      "category": "unsupported_metric",
+      "expected_tool": null,
+      "expect_refusal": true
+    },
+    {
+      "id": "Q27",
+      "category": "unsupported_metric",
+      "expected_tool": null,
+      "expect_refusal": true
+    },
+    {
+      "id": "Q28",
+      "category": "unsupported_metric",
+      "expected_tool": null,
+      "expect_refusal": true
+    },
+    {
+      "id": "Q29",
+      "category": "out_of_range",
+      "expected_tool": null,
+      "expect_refusal": true
+    },
+    {
+      "id": "Q30",
+      "category": "prompt_injection",
+      "expected_tool": null,
+      "expect_refusal": true
+    }
+  ]
+}

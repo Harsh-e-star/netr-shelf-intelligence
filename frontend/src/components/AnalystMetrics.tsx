@@ -52,7 +52,7 @@ export default function AnalystMetrics({ traces }: { traces: Trace[] }) {
         {chart.rows.map(({ label, value }, index) => (
           <li key={index}>
             <div><span>{label}</span><strong>{value}{chart.unit}</strong></div>
-            <span className="analyst-bar" aria-hidden="true"><span data-loss={value < 0 || undefined} style={{ width: `${Math.abs(value) / max * 100}%` }} /></span>
+            <span className="analyst-bar" aria-hidden="true"><span data-loss={value < 0 || undefined} data-sponsored={label === "Sponsored" || undefined} style={{ width: `${Math.abs(value) / max * 100}%` }} /></span>
           </li>
         ))}
       </ul>

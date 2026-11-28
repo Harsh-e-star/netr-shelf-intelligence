@@ -1,0 +1,51 @@
+{
+  "kpis": [
+    26.45,
+    23.95,
+    25.04,
+    1.41,
+    93.3,
+    100
+  ],
+  "analystProvider": "deterministic-fallback",
+  "checks": [
+    "quality progress values and disclosure",
+    "KPI explanation",
+    "chart toggle and CSV",
+    "chart expansion and Escape",
+    "keyword labels and chart data tables",
+    "heatmap store filter and reset",
+    "stock sorting and search",
+    "both pagination controls",
+    "action evidence",
+    "Analyst answer and copy",
+    "local private route 404s"
+  ],
+  "scans": [
+    {
+      "label": "1440 overview",
+      "violations": []
+    },
+    {
+      "label": "1440 Analyst",
+      "violations": []
+    },
+    {
+      "label": "390 overview",
+      "violations": []
+    },
+    {
+      "label": "390 Analyst",
+      "violations": []
+    },
+    {
+      "label": "320 overview",
+      "violations": []
+    },
+    {
+      "label": "320 Analyst",
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -16,5 +16,4 @@ jobs:
       - run: uv sync --locked
       - run: npm ci --prefix frontend
       - run: npm test --prefix frontend
-      - run: make build
       - run: make test
