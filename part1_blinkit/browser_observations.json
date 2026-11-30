@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-30",
+  "existing_chrome": {
+    "auto_connect": "macOS denied DevToolsActivePort access",
+    "loopback_discovery_http_status": 404
+  },
+  "temporary_chrome": {
+    "homepage_http_status": 200,
+    "customer_login_used": false
+  },
+  "earlier_direct_homepage": {
+    "http_status": 403,
+    "cf-mitigated": "challenge"
+  },
+  "search": {
+    "locality_candidate": "5th Block, Koramangala",
+    "keyword": "paneer",
+    "method": "POST",
+    "path": "/v1/layout/search",
+    "initial_http_status": 200,
+    "initial_query_parameter_names": [
+      "q",
+      "search_type"
+    ],
+    "initial_request_json": {},
+    "continuation_http_status": 200,
+    "continuation_content_length": 0,
+    "continuation_parameters": {
+      "offset": 12,
+      "limit": 12,
+      "page_index": 1
+    },
+    "continuation_parameter_names": [
+      "offset",
+      "limit",
+      "actual_query",
+      "last_snippet_type",
+      "last_widget_type",
+      "page_index",
+      "q",
+      "search_count",
+      "search_method",
+      "search_type",
+      "should_send_session_context",
+      "tab_position",
+      "total_entities_processed",
+      "total_pagination_items"
+    ],
+    "observed_request_header_names": [
+      "cookie",
+      "lat",
+      "lon"
+    ],
+    "observed_response_fields": [
+      "is_success",
+      "response.snippets",
+      "mrp",
+      "normal_price",
+      "inventory",
+      "is_sold_out",
+      "cart_item.product_id",
+      "cart_item.product_name",
+      "cart_item.merchant_id",
+      "cart_item.brand",
+      "cart_item.price",
+      "cart_item.quantity"
+    ],
+    "amul_paneer_cards_visible": true
+  },
+  "direct_search_combinations_attempted": 0
+}

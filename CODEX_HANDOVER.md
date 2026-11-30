@@ -1,6 +1,6 @@
 # CODEX_HANDOVER.md — Netr Shelf Intelligence Master Handover
 
-**Latest audit:** Working Chrome verified Zepto search and three named location candidates. Exact delivery-store mapping and approved direct HTTP collection remain pending. Use the current [Part 1 methodology](part1_zepto/PART1_WRITEUP.md), [location evidence](part1_zepto/location_verification.json), and [release report](docs/FINAL_RELEASE_REPORT.md).
+**November 30 update:** Jai Agrawal approved Blinkit for Part 1. Start with the [Blinkit methodology](part1_blinkit/PART1_WRITEUP.md) and [coverage](part1_blinkit/coverage_report.json). Zero searches were attempted. The Zepto sections below record the earlier investigation.
 
 ## 1. Assignment Overview & Original Files
 - **Assignment**: Netr Founding Engineer take-home (**Deadline**: November 30, 2026, 11:59 PM IST; submit to `jai@trynetr.com`).

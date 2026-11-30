@@ -15,3 +15,7 @@ part1_zepto/raw_responses/*.json
 
 *.tsbuildinfo
 /submission/
+
+/part1_blinkit/.run.lock
+/part1_blinkit/.checkpoint.json
+/part1_blinkit/locations.local.json

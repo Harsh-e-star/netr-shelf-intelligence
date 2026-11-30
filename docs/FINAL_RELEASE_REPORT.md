@@ -91,3 +91,19 @@ The archive was extracted to a clean directory for locked dependency installatio
 ## Premium dashboard refinement
 
 The premium evidence and source are bundled in `submission/netr-shelf-intelligence-premium.zip`. The local premium build was verified at six desktop sizes and 320, 390 and 768 px. Both primary chart cards measure 410 px across the desktop range. Backend tests passed 27/27, frontend tests 6/6, the production build passed and the deterministic evaluation scored 30/30. [Before and after evidence](UI_UX_REPORT.md) · [Deterministic report](../evaluations/premium_ui/deterministic/deterministic_report.md)
+
+## November 30 Blinkit scope change
+
+Jai Agrawal approved Blinkit for Part 1. Amul and the original three Bengaluru localities and ten keywords remain in scope. This supersedes the Zepto status above. The Zepto files are preserved as investigation history.
+
+A direct request to the public Blinkit homepage returned HTTP 403 with an HTML content type. Chrome was opened, but no inspection connection was available and macOS denied tab-title read access. Blinkit's terms restrict automated extraction. The proposed direct HTTP adapter has synthetic test coverage and awaits a Blinkit-approved interface and verified response contract. All 30 search combinations are unattempted. The CSV contains its header only, and there are no raw product samples or verified store mappings. [Blinkit methodology](../part1_blinkit/PART1_WRITEUP.md) · [Coverage](../part1_blinkit/coverage_report.json)
+
+All 27 existing Python regressions and three new Blinkit tests passed with loopback access. All six frontend tests and the production build passed. The refreshed local submission archive includes the Blinkit deliverables and preserved Zepto evidence. QuickShelf source and deployment were left untouched.
+
+### Blinkit WAF follow-up
+
+The direct homepage response included `cf-mitigated: challenge` and `server: cloudflare` with HTTP 403. Chrome DevTools MCP could not attach to the existing session because macOS denied access to its debugging port file. The collector now records distinct authentication, WAF, request, location, rate-limit, and server failure categories. [WAF investigation](../part1_blinkit/WAF_INVESTIGATION.md)
+
+Follow-up verification passed all 38 Python tests, including 11 Blinkit tests and 27 existing regressions.
+
+The final retry captured successful public storefront navigation, a guest paneer search and continuation, and three serviceable locality selections in a temporary Chrome profile. All three responses had blank postal codes. The existing Chrome profile remained inaccessible. Both storefront search requests returned HTTP 200 at `POST /v1/layout/search`. The merchant identifier could not be tied to a fulfillment store. Direct collection remains 0/30 with all combinations unattempted and a header-only CSV. The package includes structural browser evidence and the proposed adapter. No raw product samples or parity comparison are available. [Browser evidence](../part1_blinkit/browser_observations.json)

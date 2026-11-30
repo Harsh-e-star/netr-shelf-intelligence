@@ -1,6 +1,6 @@
 # Netr Shelf Intelligence
 
-Enterprise quick-commerce shelf visibility, data quality, and grounded AI analytics platform for **Peakfuel** on QuickShelf (Part 2), plus direct HTTP collector for Zepto (Part 1).
+Enterprise quick-commerce shelf visibility, data quality, and grounded AI analytics platform for **Peakfuel** on QuickShelf (Part 2), plus a direct HTTP collection scaffold for Blinkit (Part 1).
 
 > Original assignment files (`BACKGROUND.md`, `QUICKSHELF_API.md`, `quickshelf_mock.py`, `Founding Engineer take-home — brief.docx`) are preserved untouched at the repository root.
 
@@ -12,7 +12,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full system diagram.
 
 - `backend/` — FastAPI server, resumable async crawler, strict response validator, SQLite WAL storage, data quality engine, deterministic analytics (`1/log2(rank+1)`), 12 grounded AI tools, and pytest suite.
 - `frontend/` — React + TypeScript + Vite + Tailwind CSS + Recharts + Lucide enterprise dashboard.
-- `part1_zepto/` — Zepto direct HTTP collector (`zepto_scraper.py`) and methodology/blocker report (`PART1_WRITEUP.md`).
+- `part1_blinkit/` houses the active Part 1 collector scaffold, verification report, and CSV. `part1_zepto/` preserves the prior Zepto investigation.
 - `evaluations/` — 30-question AI evaluation suite, expected ground-truth answers, and separate deterministic & live LLM reports.
 - `scripts/` — `kill_restart_demo.py`, `run_evaluations.py`, and `snapshot.py`.
 - `docs/` — Traceability matrix, audit report, interview guide, architecture, ADRs, metric definitions, data quality policy, scaling, and AI disagreements.
@@ -96,7 +96,7 @@ To retain prior output, use `.venv/bin/python scripts/run_evaluations.py --requi
 
 - A distributed scheduler and analytical warehouse. The local mock workload fits SQLite and one resumable crawler, which a reviewer can reproduce directly.
 - Inventory quantities and causal explanations for ranking changes. The API supplies search-observed stock flags and rankings, which support availability and observed displacement.
-- Zepto live samples and CSV rows pending authorized access and verified delivery-store mappings. The collection code, current methodology and coverage report describe the available evidence.
+- Blinkit product samples and CSV rows are pending provider-approved direct access and verified delivery-store mappings.
 
 ## Scaling to 40 Stores × 150 Keywords × 4 Daily Crawls
 
@@ -108,7 +108,7 @@ I replaced the suggested end-of-task checkpoint with atomic per-page commits to 
 
 ## Known Limitations & Documentation Index
 
-- **Part 1 Zepto for Amul is blocked (0/30).** Normal Chrome search works and all three area candidates were selected. Exact delivery-store mapping and direct HTTP collection await a provider-approved route. The collector is covered by synthetic tests. See [methodology](part1_zepto/PART1_WRITEUP.md) and [coverage evidence](part1_zepto/coverage_report.json).
+- **Part 1 Blinkit for Amul has 0/30 direct collections.** Chrome DevTools recorded HTTP 200 for the initial paneer search and continuation at `POST /v1/layout/search`. An earlier direct request to the public homepage received an HTTP 403 Cloudflare challenge. All three locality candidates were serviceable, but their postal-code fields were blank and the observed merchant identifier could not be mapped to a fulfillment store. A permitted direct search interface was never established, so all 30 combinations are unattempted. The CSV contains its header only. [Browser and WAF evidence](part1_blinkit/WAF_INVESTIGATION.md) · [Coverage](part1_blinkit/coverage_report.json)
 - [Dashboard design and verification](docs/UI_UX_REPORT.md) · [Release verification](docs/FINAL_RELEASE_REPORT.md)
 - [Traceability Matrix](docs/TRACEABILITY_MATRIX.md) · [Final Release Report](docs/FINAL_RELEASE_REPORT.md) · [Interview Guide](docs/INTERVIEW_GUIDE.md)
 - [Independent Audit](docs/INDEPENDENT_ENGINEERING_AUDIT.md) · [Engineering Decisions](docs/ENGINEERING_DECISIONS.md) · [Metric Definitions](docs/METRIC_DEFINITIONS.md)

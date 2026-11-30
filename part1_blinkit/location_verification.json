@@ -1,0 +1,35 @@
+{
+  "560095": {
+    "locality": "Koramangala 5th Block, Bengaluru",
+    "status": "unverified",
+    "store_id": null,
+    "browser_observation": {
+      "selected_label": "5th Block, Koramangala",
+      "http_status": 200,
+      "is_serviceable": true,
+      "returned_postal_code": ""
+    }
+  },
+  "560066": {
+    "locality": "Whitefield ITPL Main Road, Bengaluru",
+    "status": "unverified",
+    "store_id": null,
+    "browser_observation": {
+      "selected_label": "ITPL Main Rd, Maruthi Nagar, Whitefield",
+      "http_status": 200,
+      "is_serviceable": true,
+      "returned_postal_code": ""
+    }
+  },
+  "560064": {
+    "locality": "Yelahanka New Town, Bengaluru",
+    "status": "unverified",
+    "store_id": null,
+    "browser_observation": {
+      "selected_label": "Yelahanka New Town",
+      "http_status": 200,
+      "is_serviceable": true,
+      "returned_postal_code": ""
+    }
+  }
+}

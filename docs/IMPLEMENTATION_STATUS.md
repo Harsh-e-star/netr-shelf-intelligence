@@ -5,7 +5,7 @@ Last updated: 2026-11-29
 | Phase | Component | Status | Notes |
 |---|---|---|---|
 | 1 | Assignment inspection & architecture plan | Done | All 4 original files read and preserved at root |
-| 2 | Part 1 — Zepto direct HTTP collector | Blocked (authorized endpoint and store mapping) | Amul selected. Normal Chrome search verified historically; 0/30 direct combinations. Exact postal-to-store mapping and approved access pending. |
+| 2 | Part 1 — Blinkit direct HTTP collector | Blocked pending provider-approved access | Amul selected. 0/30 combinations attempted. [Methodology](../part1_blinkit/PART1_WRITEUP.md) |
 | 3 | Backend DB, crawler, checkpoints, validation | Done | `backend/app/database/db.py`, `quickshelf_crawler.py`, `response_validator.py`, `quality_engine.py` |
 | 4 | Full QuickShelf 14-day crawl | Done | 2,016/2,016 tasks attempted (`1,961` complete, `55` partial on `2026-11-09` 502s, `0` rate limits, `661` retries) |
 | 5 | Deterministic analytics engine (`1/log2(rank+1)`) | Done | `backend/app/analytics/engine.py` shared by API & AI tools |
@@ -16,7 +16,7 @@ Last updated: 2026-11-29
 
 See the [UI/UX verification report](UI_UX_REPORT.md) and [final release report](FINAL_RELEASE_REPORT.md) for the takeover verification.
 
-Final quality review verified the 24.12% week-two protein-bar result, tightened scope across dashboard and AI, and added a shared bounded provider retry policy. The original Zepto deliverables remain blocked pending authorized access. See [release report](FINAL_RELEASE_REPORT.md).
+Final quality review verified the 24.12% week-two protein-bar result, tightened scope across dashboard and AI, and added a shared bounded provider retry policy. The prior Zepto evidence is retained. Blinkit is the reviewer-approved Part 1 platform. See [release report](FINAL_RELEASE_REPORT.md).
 
 The analyst drawer now renders GFM tables, preserves the copied Markdown, and displays compact figures from validated tool results. See the [UI report](UI_UX_REPORT.md) for the replay and browser evidence.
 
@@ -31,3 +31,7 @@ Final UI/UX refinement pass (`2026-11-29`) verified zero console/page errors, ze
 ## Premium frontend refinement
 
 The refined dashboard adds aligned KPI values, a scoped executive briefing, native chart data tables and a stock sorting control. [Current UI report and evidence](UI_UX_REPORT.md)
+
+The [Blinkit WAF investigation](../part1_blinkit/WAF_INVESTIGATION.md) confirms a Cloudflare challenge on the public homepage. Search coverage remains 0/30 pending authorized access and a verified API contract.
+
+Final browser verification observed the storefront paneer request, continuation and response fields. Three delivery candidates were accepted with blank postal codes. No fulfillment store or supported direct interface was verified. [Browser evidence](../part1_blinkit/browser_observations.json)

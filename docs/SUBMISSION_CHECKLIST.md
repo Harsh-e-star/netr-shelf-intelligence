@@ -1,14 +1,14 @@
 # Final Submission Checklist — Netr Shelf Intelligence
 
-**Prepared**: 2026-11-29
+**Updated**: 2026-11-30
 **Submission Deadline**: 2026-11-30 23:59 IST
 
 | Requirement | Status | Evidence / Notes |
 |---|---|---|
 | Original assignment files preserved unmodified | **PASS** | `BACKGROUND.md`, `QUICKSHELF_API.md`, `quickshelf_mock.py`, `Founding Engineer take-home — brief.docx` untouched |
-| **Part 1: Zepto direct HTTP collector code** | **PARTIAL** | [zepto_scraper.py](../part1_zepto/zepto_scraper.py) |
-| **Part 1: Half-page methodology & blocker report** | **PARTIAL** | [PART1_WRITEUP.md](../part1_zepto/PART1_WRITEUP.md) |
-| **Part 1: Live Zepto CSV & raw responses** | **BLOCKED** | Amul, 0/30 direct combinations. Approved route and exact postal-to-store validation pending |
+| **Part 1 Blinkit direct HTTP collector** | **PARTIAL** | [Adapter scaffold](../part1_blinkit/blinkit_scraper.py) tested against synthetic responses |
+| **Part 1 methodology** | **PARTIAL** | [Blinkit write-up](../part1_blinkit/PART1_WRITEUP.md) and [preserved Zepto evidence](../part1_zepto/PART1_WRITEUP.md) |
+| **Part 1 Blinkit CSV and API samples** | **BLOCKED** | Amul, 0/30 measured. CSV header present. Provider access and location mapping pending |
 | **Part 2: Resumable QuickShelf crawler** | **PASS** | `2,016/2,016` tasks attempted (`1,961` complete, `55` partial on `2026-11-09`, `0` failed) |
 | **Part 2: Kill-and-restart verification** | **PASS** | [Fresh recovery](../evidence/desktop_audit_recovery.json), 31 to 99 pages, zero duplicates and zero completed-page refetches |
 | **Part 2: SQLite WAL storage & raw capture** | **PASS** | [db.py](../backend/app/database/db.py) |
@@ -21,8 +21,16 @@
 | **AI Chat Logs** | **PASS** | [Sanitized Antigravity and Codex conversation exports](../ai_chat_logs/README.md) |
 | **Git hygiene & secret scan** | **PASS** | ZIP file list checked for excluded runtime files, configured secret values, private home paths, and common credential formats. |
 
-GitHub hosts commits up to `ae8b290` ([repository](https://github.com/Harsh-e-star/netr-shelf-intelligence) · [Render deployment](https://netr-shelf-intelligence.onrender.com/)). The final 10/10 UI/UX refinement is verified locally and awaits user approval to commit and push. [Email draft](SUBMISSION_EMAIL.md)
+The final destination is the existing GitHub repository. The deployment is listed separately in the draft submission email. [Repository](https://github.com/Harsh-e-star/netr-shelf-intelligence) · [Submission email](SUBMISSION_EMAIL.md)
 
 ## Premium dashboard verification
 
 The production build, 27 backend tests, six frontend tests and deterministic AI evaluation passed. The refreshed package includes nine viewport comparisons and automated browser evidence. [UI verification](UI_UX_REPORT.md)
+
+## November 30 package verification
+
+The refreshed [local ZIP](../submission/netr-shelf-intelligence.zip) includes the Blinkit scaffold and zero-row CSV, preserved Zepto evidence and updated sanitized conversation. The 27 existing Python tests, three Blinkit tests, six frontend tests, and production build passed. Live Blinkit deliverables still require provider-approved access.
+
+The [WAF investigation](../part1_blinkit/WAF_INVESTIGATION.md) includes the observed challenge headers, DevTools attach outcomes, and collector failure classifications.
+
+The final ZIP includes [sanitized browser evidence](../part1_blinkit/browser_observations.json) for one storefront search and three location selections. Direct coverage remains 0/30. The CSV contains its header only.

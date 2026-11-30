@@ -1,0 +1,226 @@
+{
+  "platform": "Blinkit",
+  "target_brand": "Amul",
+  "planned": 30,
+  "rows": 0,
+  "counts": {
+    "complete": 0,
+    "partial": 0,
+    "empty": 0,
+    "blocked": 0,
+    "failed": 0,
+    "not_attempted": 30
+  },
+  "combinations": [
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "protein bar",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "peanut butter",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "greek yogurt",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "cold coffee",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "energy drink",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "dark chocolate",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "muesli",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "ice cream",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "chips",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560095",
+      "locality": "Koramangala 5th Block, Bengaluru",
+      "keyword": "paneer",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "protein bar",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "peanut butter",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "greek yogurt",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "cold coffee",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "energy drink",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "dark chocolate",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "muesli",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "ice cream",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "chips",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560066",
+      "locality": "Whitefield ITPL Main Road, Bengaluru",
+      "keyword": "paneer",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "protein bar",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "peanut butter",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "greek yogurt",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "cold coffee",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "energy drink",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "dark chocolate",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "muesli",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "ice cream",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "chips",
+      "status": "not_attempted",
+      "rows": 0
+    },
+    {
+      "postal_code": "560064",
+      "locality": "Yelahanka New Town, Bengaluru",
+      "keyword": "paneer",
+      "status": "not_attempted",
+      "rows": 0
+    }
+  ]
+}
